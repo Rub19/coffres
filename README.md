@@ -1,29 +1,57 @@
-# Coffres
+<!-- ░░ HEADER ░░ -->
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:38BDF8,100:0d1117&height=110&section=header" width="100%" />
 
-Counts the chests you open in Fortnite, from the replays the game saves after each match. In French, English and Spanish.
+  <h1>Coffres</h1>
+  <p><strong>Count chests opened in Fortnite from match replays — WebAssembly web app &amp; Windows desktop client</strong></p>
 
-- **Web**: https://coffres.ethone.dev (Chrome or Edge on a PC). The analysis engine runs in the browser (WebAssembly), nothing is uploaded.
-- **Windows app**: `Coffres.exe` from the site. It reads the replays folder directly, counts in the background, shows an in-game overlay, a notification area icon, notifications and updates itself.
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&pause=1400&color=38BDF8&center=true&vCenter=true&width=480&lines=In-browser+WebAssembly+replay+analysis;Windows+app+with+overlay+%26+auto-updater;French%2C+English+and+Spanish+support" alt="Coffres" />
 
-Not affiliated with Epic Games.
+  <br/><br/>
 
-## Credits
+  <p>
+    <a href="https://coffres.ethone.dev">
+      <img src="https://img.shields.io/badge/Web%20App-coffres.ethone.dev-0d1117?style=for-the-badge&logo=cloudflare&logoColor=38BDF8&labelColor=161b22" alt="Web App" />
+    </a>
+    <img src="https://img.shields.io/badge/.NET-10%20%2F%20WASM-0d1117?style=for-the-badge&logo=dotnet&logoColor=38BDF8&labelColor=161b22" alt=".NET 10" />
+    <img src="https://img.shields.io/badge/License-GPL%20v3-0d1117?style=for-the-badge&logo=gnu&logoColor=38BDF8&labelColor=161b22" alt="GPL v3" />
+  </p>
 
-The replay analysis is [Fortnite Chest Counter](https://github.com/LED-N/Fortnite-ChestCounter) by LED-N (MIT), included as the `vendor` submodule, with the [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor) reader (MIT) and OozSharp (GPL v3). Coffres is therefore licensed under the GPL v3: see `LICENSE` and `LICENSES.txt`.
+  <p>
+    <img src="https://skillicons.dev/icons?i=cs,dotnet,wasm,html,js,cloudflare" alt="Stack" />
+  </p>
+</div>
 
-## Layout
+<br/>
 
-| Path | What |
-|---|---|
-| `vendor/` | LED-N/Fortnite-ChestCounter (submodule) |
-| `patches/browser-aes.patch` | Managed AES-ECB for the browser (WebAssembly .NET has no AES); applied by `build.sh` |
-| `wasm/` | WebAssembly build of the engine (`Summary.cs` is shared with the app) |
-| `site/` | The whole interface (`index.html`), the web worker, licenses |
+## Overview
+
+**Coffres** counts the chests you open in Fortnite directly from the replay files saved after each match, available in **French**, **English**, and **Spanish**.
+
+| Mode | Details |
+| :--- | :--- |
+| **Web** ([coffres.ethone.dev](https://coffres.ethone.dev)) | Runs on Chrome or Edge on PC. The analysis engine executes locally in the browser via **WebAssembly** — nothing is uploaded. |
+| **Windows app** (`Coffres.exe`) | Reads the replays folder directly, counts in the background, provides an in-game overlay, tray icon, notifications, and self-updates. |
+
+*Not affiliated with Epic Games.*
+
+<br/>
+
+## Project Layout
+
+| Path | Role |
+| :--- | :--- |
+| `vendor/` | [LED-N/Fortnite-ChestCounter](https://github.com/LED-N/Fortnite-ChestCounter) git submodule |
+| `patches/browser-aes.patch` | Managed AES-ECB implementation for the browser (.NET WASM lacks native AES); applied by `build.sh` |
+| `wasm/` | WebAssembly build of the replay analysis engine (`Summary.cs` is shared with the desktop app) |
+| `site/` | Web UI (`index.html`), Web Worker, and third-party licenses |
 | `app/` | `Coffres.exe`: local server on `localhost:47821`, Edge app window, overlay, tray icon, updater |
 
-## Build
+<br/>
 
-Needs the .NET 10 SDK and Git Bash.
+## Build &amp; Release
+
+Requirements: **.NET 10 SDK** and **Git Bash**.
 
 ```bash
 git clone --recursive https://github.com/Rub19/coffres
@@ -31,4 +59,20 @@ bash build.sh
 dotnet publish app/Coffres.csproj -c Release -o dist
 ```
 
-`bash release.sh "notes fr" "notes en" "notes es"` builds both, writes `site/version.json` (used by the app's updater) and deploys with Wrangler.
+To build both targets, generate `site/version.json` (read by the app updater), and deploy via Cloudflare Wrangler:
+
+```bash
+bash release.sh "notes fr" "notes en" "notes es"
+```
+
+<br/>
+
+## Credits &amp; License
+
+Replay parsing relies on [Fortnite Chest Counter](https://github.com/LED-N/Fortnite-ChestCounter) by LED-N (MIT) via the `vendor/` submodule, using [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor) (MIT) and **OozSharp** (GPL v3). Coffres is therefore licensed under the **GPL v3** — see [`LICENSE`](LICENSE) and [`LICENSES.txt`](LICENSES.txt).
+
+<!-- ░░ FOOTER ░░ -->
+<div align="center">
+  <br/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:38BDF8,100:0d1117&height=80&section=footer" width="100%" />
+</div>
