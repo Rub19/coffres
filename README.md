@@ -24,6 +24,12 @@
 
 <br/>
 
+<div align="center">
+  <img src="docs/readme/site.jpg" alt="Coffres in the browser" width="860" />
+</div>
+
+<br/>
+
 ## Overview
 
 **Coffres** counts the chests you open in Fortnite directly from the replay files saved after each match, available in **French**, **English**, and **Spanish**.
@@ -70,6 +76,20 @@ bash release.sh "notes fr" "notes en" "notes es"
 ## Credits &amp; License
 
 Replay parsing relies on [Fortnite Chest Counter](https://github.com/LED-N/Fortnite-ChestCounter) by LED-N (MIT) via the `vendor/` submodule, using [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor) (MIT) and **OozSharp** (GPL v3). Coffres is therefore licensed under the **GPL v3** — see [`LICENSE`](LICENSE) and [`LICENSES.txt`](LICENSES.txt).
+
+## How it works
+
+```mermaid
+flowchart LR
+    F[Fortnite] -->|end of match| R[Replay file]
+    R --> Web[Web: WebAssembly<br/>in the browser]
+    R --> App[Coffres.exe]
+    Web --> N[Chest count]
+    App --> N
+    App --> O[In-game overlay]
+```
+
+<br/>
 
 <!-- ░░ FOOTER ░░ -->
 <div align="center">
