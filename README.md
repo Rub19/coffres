@@ -1,24 +1,24 @@
 <!-- ░░ HEADER ░░ -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:38BDF8,100:0d1117&height=110&section=header" width="100%" />
+  <img src="docs/readme/wave-haut.svg" width="100%" />
 
   <h1>Coffres</h1>
   <p><strong>Count chests opened in Fortnite from match replays — WebAssembly web app &amp; Windows desktop client</strong></p>
 
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&pause=1400&color=38BDF8&center=true&vCenter=true&width=480&lines=In-browser+WebAssembly+replay+analysis;Windows+app+with+overlay+%26+auto-updater;French%2C+English+and+Spanish+support" alt="Coffres" />
+  <img src="docs/readme/texte.svg" alt="Coffres" />
 
   <br/><br/>
 
   <p>
     <a href="https://coffres.ethone.dev">
-      <img src="https://img.shields.io/badge/Web%20App-coffres.ethone.dev-0d1117?style=for-the-badge&logo=cloudflare&logoColor=38BDF8&labelColor=161b22" alt="Web App" />
+      <img src="docs/readme/badge-1.svg" alt="Web App" />
     </a>
-    <img src="https://img.shields.io/badge/.NET-10%20%2F%20WASM-0d1117?style=for-the-badge&logo=dotnet&logoColor=38BDF8&labelColor=161b22" alt=".NET 10" />
-    <img src="https://img.shields.io/badge/License-GPL%20v3-0d1117?style=for-the-badge&logo=gnu&logoColor=38BDF8&labelColor=161b22" alt="GPL v3" />
+    <img src="docs/readme/badge-2.svg" alt=".NET 10" />
+    <img src="docs/readme/badge-3.svg" alt="GPL v3" />
   </p>
 
   <p>
-    <img src="https://skillicons.dev/icons?i=cs,dotnet,wasm,html,js,cloudflare" alt="Stack" />
+    <img src="docs/readme/stack.svg" alt="Stack" />
   </p>
 </div>
 
@@ -94,5 +94,5 @@ flowchart LR
 <!-- ░░ FOOTER ░░ -->
 <div align="center">
   <br/>
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:38BDF8,100:0d1117&height=80&section=footer" width="100%" />
+  <img src="docs/readme/wave-bas.svg" width="100%" />
 </div>
